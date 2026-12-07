@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehla Club | Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-badge">RC</span> Rehla Club</a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="about.html" data-page="about">About</a></li>
+      <li><a href="events.html" data-page="events">Events</a></li>
+      <li><a href="members.html" data-page="members">Members</a></li>
+      <li><a href="news.html" data-page="news">News</a></li>
+      <li><a href="gallery.html" data-page="gallery">Gallery</a></li>
+      <li><a href="contact.html" data-page="contact">Contact</a></li>
+      <li><a href="register.html" class="btn-register" data-page="register">Register</a></li>
+      <li><a href="faq.html" data-page="faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Welcome to Rehla Club</h1>
+  <p>Faculty of IT's largest student tech community. Learn, build, and grow with us through workshops, hackathons, and talks.</p>
+  <div class="hero-actions">
+    <a href="register.html" class="btn btn-primary">Join Us</a>
+    <a href="events.html" class="btn btn-outline">Explore Events</a>
+  </div>
+</section>
+
+<div class="stats container">
+  <div class="stat"><h3>500+</h3><p>Active Members</p></div>
+  <div class="stat"><h3>40+</h3><p>Events Hosted</p></div>
+  <div class="stat"><h3>12</h3><p>Workshops / Year</p></div>
+  <div class="stat"><h3>5</h3><p>Years Running</p></div>
+</div>
+
+<section class="section container">
+  <h2 class="section-title">Upcoming Events</h2>
+  <p class="section-sub">Don't miss our next activities</p>
+  <div class="grid" id="homeEvents">
+    <div class="card">
+      <div class="card-img"><img src="images/web.png" alt="Web Development"></div>
+      <div class="card-body">
+        <span class="badge">Workshop</span>
+        <h3>Intro to Web Development</h3>
+        <p>Learn HTML, CSS, and JavaScript basics from scratch. Perfect for beginners who want to build their first website.</p>
+        <div class="card-meta"><span>📅 2026-12-10</span><span>📍 W - Lab 1</span></div>
+        <a href="event-details.html#event-1" class="btn btn-primary" style="margin-top:8px">Details</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="images/robotics.jpg" alt="Robotics"></div>
+      <div class="card-body">
+        <span class="badge">Bootcamp</span>
+        <h3>Robotics Bootcamp</h3>
+        <p>Hands-on workshop using Arduino and sensors. Bring your own laptop. All hardware provided by the club.</p>
+        <div class="card-meta"><span>📅 2026-12-15</span><span>📍 W - Lab 2</span></div>
+        <a href="event-details.html#event-2" class="btn btn-primary" style="margin-top:8px">Details</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="images/ai and career.png" alt="AI & Career Talk"></div>
+      <div class="card-body">
+        <span class="badge">Talk</span>
+        <h3>AI &amp; Career Talk</h3>
+        <p>Industry experts discuss how AI is shaping future careers. Q&amp;A session included.</p>
+        <div class="card-meta"><span>📅 2026-12-20</span><span>📍 W - Lab 3</span></div>
+        <a href="event-details.html#event-3" class="btn btn-primary" style="margin-top:8px">Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" style="background:#fff;border-radius:20px">
+  <h2 class="section-title">Latest News</h2>
+  <p class="section-sub">What's happening in the club</p>
+  <div class="grid" id="homeNews"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h4>Rehla Club</h4>
+      <p style="font-size:.9rem">Building the next generation of tech leaders at the Faculty of IT.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>📍 Alexandria, Egypt</li>
+        <li>📧 info@rehlaclub.edu</li>
+        <li>📞 +20 100 000 0000</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> Rehla Club. All rights reserved.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Show the latest three news items.
+  document.addEventListener("DOMContentLoaded", () => {
+    const newsBox = document.getElementById("homeNews");
+    newsData.slice(0,3).forEach(n => {
+      newsBox.innerHTML += `
+        <div class="card">
+          <div class="card-img">${n.emoji}</div>
+          <div class="card-body">
+            <span class="badge">${n.date}</span>
+            <h3>${n.title}</h3>
+            <p>${n.excerpt}</p>
+          </div>
+        </div>`;
+    });
+  });
+</script>
+</body>
+</html>
