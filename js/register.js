@@ -1,6 +1,6 @@
 const selectEl = document.getElementById("event");
 if (selectEl){
-  const pre = getQueryParam("event");
+  const pre = new URLSearchParams(window.location.search).get("event");
   if (pre) selectEl.value = pre;
 }
 

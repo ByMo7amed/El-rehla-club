@@ -223,6 +223,9 @@ a:hover {
 .events-grid {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
+.news-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
 .card {
   background: #fff;
   border-radius: var(--radius);
