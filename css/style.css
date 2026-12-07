@@ -484,7 +484,7 @@ a:hover {
 }
 .detail-info div {
   flex: 1;
-  min-width: 140px;
+  min-width: 180px;
 }
 .detail-info strong {
   display: block;
